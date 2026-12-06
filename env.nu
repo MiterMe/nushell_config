@@ -35,8 +35,6 @@ $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".local" | path join 
 
 $env.STARSHIP_CONFIG = ($nu.home-dir | path join ".config" | path join "starship/starship.toml")
 
-fnm env --shell power-shell | fnm-nushell | from json | reject PATH | load-env
-$env.PATH = ($env.PATH | append $"($env.FNM_MULTISHELL_PATH)/bin")
 
 if $nu.os-info.name == "macos" {
   $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join "Library/Application Support/JetBrains/Toolbox/scripts"))
@@ -62,5 +60,12 @@ if $nu.os-info.name == "macos" {
       | uniq
       | str join (char esep)
   )
+
+  fnm env --shell power-shell | fnm-nushell | from json | reject PATH | load-env
+  $env.PATH = ($env.PATH | append $"($env.FNM_MULTISHELL_PATH)/bin")
+
+} else if $nu.os-info.name == "windows" {
+  fnm env --shell power-shell | fnm-nushell | from json | reject Path | load-env
+  $env.PATH = ($env.PATH | append $"($env.FNM_MULTISHELL_PATH)/bin")
 }
 
