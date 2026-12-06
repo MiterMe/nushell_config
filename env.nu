@@ -18,7 +18,6 @@
 # them for future reference.
 
 $env.IN_USE_SHELL = "Nushell"
-
 $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".cargo" | path join "bin"))
 $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".bun" | path join "bin"))
 $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".opencode" | path join "bin"))
@@ -26,7 +25,6 @@ $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".grok" | path join "
 $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join ".local" | path join "bin"))
 $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join "go" | path join "bin"))
 $env.PATH = ($env.PATH | prepend ($nu.home-dir | path join "Library/Application Support/JetBrains/Toolbox/scripts"))
-
 
 # Homebrew：对应 brew shellenv 的环境配置，使用 Nushell 原生语法。
 $env.HOMEBREW_PREFIX = "/opt/homebrew"
